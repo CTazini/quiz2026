@@ -1,6 +1,22 @@
 <?php
 var_dump($_GET);
-?>
+
+$message ="";
+
+if(isset($_GET["btSend"])) {
+    if(!empty($_GET["reponse"])) {
+        $reponse = $_GET["reponse"];
+    
+        if($reponse=="blanc"){
+            $message ="Bravo!";
+        } else {
+            $message = "Dommage...";
+        }
+    } else {
+        $message ="Veuillez remplir le champ,svp";
+    }
+}
+ ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -17,7 +33,8 @@ var_dump($_GET);
         <label>Réponse</label>
         <input type="text" name="reponse" id="reponse">
         </div>
-        <button>Envoyer</button>
+        <button name ="btSend">Envoyer</button>
     </form>
+    <div id ="message"><?= $message ?></div>
 </body>
 </html>
